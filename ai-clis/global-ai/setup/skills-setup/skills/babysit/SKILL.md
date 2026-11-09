@@ -5,7 +5,7 @@ description: Watch an open PR — fix failing CI, handle review comments and bot
 
 # Babysit a PR
 
-Shepherd one open PR until it is ready (or merged, in `full-send`). Only the session that owns the PR babysits it: a subagent that opens a PR returns to its parent instead.
+Shepherd one open PR until it is ready (or merged, in `full-send`). Only the session that owns the PR babysits it: a subagent that opens a PR returns to its parent, unless its task is `full-send`.
 
 ## Modes
 

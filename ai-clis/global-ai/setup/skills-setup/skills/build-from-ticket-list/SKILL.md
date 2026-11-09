@@ -1,17 +1,18 @@
 ---
 name: build-from-ticket-list
-argument-hint: '[tickets path or list] [sequential]'
-description: Build a set of tickets end to end in waves of parallel work, one worktree per ticket, merging each wave before the next starts. Use when given a ticket directory or ticket list to build.
+argument-hint: '[tickets path or list] [sequential] [full send]'
+description: Build a set of tickets end to end in waves of parallel work, one worktree per ticket, merging each wave before the next starts. Use when given a ticket directory or ticket list to build, or as the ticket loop of `full-send-spec`.
 ---
 
 # Build From Ticket List
 
-Orchestrate a set of **tickets** through to merged PRs, one isolated worktree per ticket. Delegate every unit of work: `build-from-ticket` implements each ticket; `babysit` merges each PR. This skill owns the order. It runs from the current worktree and never edits ticket code itself.
+Orchestrate a set of **tickets** through to merged PRs, one isolated worktree per ticket. Each ticket runs in its own agent in its own worktree. This skill owns the order and the worktrees. It runs from the current worktree and never edits ticket code itself.
 
-## Mode
+## Arguments
 
 - **Parallel (default):** build the tickets of each wave of the ticket map at the same time. Best for tickets that do not touch each other.
-- **`sequential`** (in the arguments): build one ticket at a time, in number order. Best for tickets that build on each other.
+- **`sequential`:** build one ticket at a time, in number order. Best for tickets that build on each other.
+- **`full send`:** each ticket runs `full-send`, which merges its PR at the merge gate. This grants `full-send`'s permissions for every ticket in the list. Without it, no agent merges: the user merges each wave.
 
 ## Process
 
@@ -21,7 +22,7 @@ Orchestrate a set of **tickets** through to merged PRs, one isolated worktree pe
 - **None given:** read every `<work>/tickets/ticket-*.md` in the knowledge base (find `<work>` with the knowledge-base skill's `kb-work.sh`).
 - **No tickets found:** stop and ask the user for them.
 
-Done when you hold every ticket whose status is not `Completed`.
+Done when you hold every ticket whose status is not `Completed`, plus every `Completed` ticket whose PR is still open.
 
 ### Step 2: Resolve the ticket map
 
@@ -44,7 +45,7 @@ Done when every ticket's PR is merged, or a ticket stopped the run.
 
 ### Step 4: Report
 
-Tell the user each ticket, its worktree, its PR URL, and whether it merged. Name any ticket that stopped the run and its blocker.
+Tell the user each ticket, its worktree, its PR URL, and whether it merged. With `full send`, add its merge commit and the proof `full-send` recorded. Name any ticket that stopped the run and its blocker.
 
 ## Per-ticket loop
 
@@ -54,13 +55,16 @@ Tell the user each ticket, its worktree, its PR URL, and whether it merged. Name
    `git worktree add ../<repo>-ticket-<NN> -b ticket-<NN>-<slug> origin/<default>`,
    where `<repo>` is the name of the repository directory. Leave the worktree in place after the merge.
    Done: the worktree exists on a new branch at the latest default branch.
-2. **Implement.** Spawn a fresh `task` agent in that worktree to run `build-from-ticket` on the ticket file, requesting a PR.
-   Done: the agent reports every acceptance criterion met, and a PR from `ticket-<NN>-<slug>` to the default branch is open.
-3. **Merge.** Spawn a fresh `sonic` agent on the PR with the `babysit` skill: fix CI, handle review comments, rebase onto the default branch when earlier merges moved it, and merge when green.
-   Done: the PR is merged into the default branch.
+2. **Ship.** Spawn a fresh `task` agent in that worktree:
+   - **With `full send`:** run `full-send` on the ticket, through its **Given a ticket** branch, steps 1–6. The agent owns its PR from opening to merge.
+     Done: the agent reports the PR link, the merge commit, and its proof.
+   - **Without it:** run `build-from-ticket` on the ticket file, requesting a PR. When every PR of the wave is open, ask the user with `AskUserQuestion` to merge them, listing each PR link.
+     Done: the user confirms every PR of the wave is merged.
+
+Resuming a run: a ticket marked `Completed` whose PR is still open picks up at `full-send` step 5 with `full send`, or at the user's merge without it.
 
 ## Rules
 
 - Each agent works only in its own worktree. It uses only the code committed there plus what earlier waves merged to the default branch.
-- The merge owner (step 3) resolves conflicts by rebasing its own branch. No agent touches another ticket's worktree.
+- Each ticket's agent resolves conflicts by rebasing its own branch. No agent touches another ticket's worktree.
 - When a ticket cannot reach done, hold the wave, and report the ticket and its blocker to the user.
