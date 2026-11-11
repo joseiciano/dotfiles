@@ -1,0 +1,26 @@
+{
+  "modelRoles": {
+    "default": null,
+    "plan": null,
+    "task": null,
+    "slow": null,
+    "smol": null,
+    "tiny": null,
+    "designer": null,
+    "vision": null,
+    "advisor": null,
+    "commit": null
+  },
+  "fallbackChains": {
+    "default": [],
+    "plan": [],
+    "task": [],
+    "slow": [],
+    "smol": [],
+    "tiny": [],
+    "designer": [],
+    "vision": [],
+    "advisor": [],
+    "commit": []
+  }
+}
