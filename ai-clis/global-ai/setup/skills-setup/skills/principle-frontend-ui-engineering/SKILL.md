@@ -34,7 +34,7 @@ Apply the [principles](#principles), one component at a time.
 
 ### 4. Verify
 
-Run the [verification](#verification) checklist against the rendered result, driving the browser with `principle-browser-testing-with-devtools`.
+Run `frontend-unslop` on the changed UI. Then run the [verification](#verification) checklist against the rendered result, driving the browser with `principle-browser-testing-with-devtools`.
 
 ## Principles
 
