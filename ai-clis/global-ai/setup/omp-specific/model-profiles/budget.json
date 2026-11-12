@@ -4,12 +4,12 @@
     "plan": "opencode-zen/glm-5.3-flash-free",
     "task": "opencode-zen/glm-5.3-flash-free",
     "slow": "opencode-zen/glm-5.3-flash-free",
-    "smol": "opencode-zen/deepseek-v4.1-flash-free",
-    "tiny": "opencode-zen/deepseek-v4.1-flash-free",
+    "smol": "opencode-zen/mimo-v2.6-flash-free",
+    "tiny": "opencode-zen/mimo-v2.6-flash-free",
     "designer": "opencode-zen/glm-5.3-flash-free",
     "vision": "opencode-zen/glm-5.3-flash-free",
     "advisor": "opencode-zen/glm-5.3-flash-free",
-    "commit": "opencode-zen/deepseek-v4.1-flash-free"
+    "commit": "opencode-zen/minimax-m3.1-flash-free"
   },
   "fallbackChains": {
     "default": [
@@ -25,10 +25,10 @@
       "opencode-zen/glm-5.3-flash-free"
     ],
     "smol": [
-      "opencode-zen/deepseek-v4.1-flash-free"
+      "opencode-zen/mimo-v2.6-flash-free"
     ],
     "tiny": [
-      "opencode-zen/deepseek-v4.1-flash-free"
+      "opencode-zen/mimo-v2.6-flash-free"
     ],
     "designer": [
       "opencode-zen/glm-5.3-flash-free"
@@ -40,7 +40,7 @@
       "opencode-zen/glm-5.3-flash-free"
     ],
     "commit": [
-      "opencode-zen/deepseek-v4.1-flash-free"
+      "opencode-zen/minimax-m3.1-flash-free"
     ]
   }
 }
