@@ -4,53 +4,34 @@
     "plan": "anthropic/claude-opus-5-5",
     "task": "opencode-zen/glm-5.3-flash-free",
     "slow": "anthropic/claude-opus-5-5",
-    "smol": "opencode-zen/hy3-free",
-    "tiny": "opencode-zen/hy3-free",
+    "smol": "opencode-zen/deepseek-v4.1-flash-free",
+    "tiny": "opencode-zen/deepseek-v4.1-flash-free",
     "designer": "anthropic/claude-sonnet-5-5",
     "vision": "anthropic/claude-haiku-5-5",
     "advisor": "anthropic/claude-opus-5-5",
-    "commit": "opencode-zen/hy3-free"
+    "commit": "opencode-zen/deepseek-v4.1-flash-free"
   },
   "fallbackChains": {
     "default": [],
     "plan": [],
     "task": [
       "opencode-zen/glm-5.3-flash-free",
-      "opencode-zen/muse-spark-1.3-contributor-free",
       "anthropic/claude-sonnet-5-5"
     ],
     "slow": [],
     "smol": [
-      "opencode-zen/hy3-free",
-      "opencode-zen/mimo-v2.5-free",
-      "opencode-zen/glm-5.3-flash-free",
       "opencode-zen/deepseek-v4.1-flash-free",
-      "opencode-zen/minimax-m3.1-flash-free",
-      "opencode-zen/mimo-v2.6-flash-free",
-      "opencode-zen/muse-spark-1.3-contributor-free",
       "anthropic/claude-haiku-5-5"
     ],
     "tiny": [
-      "opencode-zen/hy3-free",
-      "opencode-zen/mimo-v2.5-free",
-      "opencode-zen/glm-5.3-flash-free",
       "opencode-zen/deepseek-v4.1-flash-free",
-      "opencode-zen/minimax-m3.1-flash-free",
-      "opencode-zen/mimo-v2.6-flash-free",
-      "opencode-zen/muse-spark-1.3-contributor-free",
       "anthropic/claude-haiku-5-5"
     ],
     "designer": [],
     "vision": [],
     "advisor": [],
     "commit": [
-      "opencode-zen/hy3-free",
-      "opencode-zen/mimo-v2.5-free",
-      "opencode-zen/glm-5.3-flash-free",
       "opencode-zen/deepseek-v4.1-flash-free",
-      "opencode-zen/minimax-m3.1-flash-free",
-      "opencode-zen/mimo-v2.6-flash-free",
-      "opencode-zen/muse-spark-1.3-contributor-free",
       "anthropic/claude-haiku-5-5"
     ]
   }

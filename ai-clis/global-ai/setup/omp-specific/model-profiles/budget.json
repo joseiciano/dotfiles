@@ -4,90 +4,43 @@
     "plan": "opencode-zen/glm-5.3-flash-free",
     "task": "opencode-zen/glm-5.3-flash-free",
     "slow": "opencode-zen/glm-5.3-flash-free",
-    "smol": "opencode-zen/hy3-free",
-    "tiny": "opencode-zen/hy3-free",
+    "smol": "opencode-zen/deepseek-v4.1-flash-free",
+    "tiny": "opencode-zen/deepseek-v4.1-flash-free",
     "designer": "opencode-zen/glm-5.3-flash-free",
-    "vision": "opencode-zen/hy3-free",
+    "vision": "opencode-zen/glm-5.3-flash-free",
     "advisor": "opencode-zen/glm-5.3-flash-free",
-    "commit": "opencode-zen/mimo-v2.5-free"
+    "commit": "opencode-zen/deepseek-v4.1-flash-free"
   },
   "fallbackChains": {
     "default": [
-      "opencode-zen/glm-5.3-flash-free",
-      "opencode-zen/muse-spark-1.3-contributor-free",
-      "opencode-zen/deepseek-v4.1-flash-free",
-      "opencode-zen/minimax-m3.1-flash-free",
-      "opencode-zen/mimo-v2.6-flash-free"
+      "opencode-zen/glm-5.3-flash-free"
     ],
     "plan": [
-      "opencode-zen/glm-5.3-flash-free",
-      "opencode-zen/muse-spark-1.3-contributor-free",
-      "opencode-zen/deepseek-v4.1-flash-free",
-      "opencode-zen/minimax-m3.1-flash-free",
-      "opencode-zen/mimo-v2.6-flash-free"
+      "opencode-zen/glm-5.3-flash-free"
     ],
     "task": [
-      "opencode-zen/glm-5.3-flash-free",
-      "opencode-zen/muse-spark-1.3-contributor-free",
-      "opencode-zen/deepseek-v4.1-flash-free",
-      "opencode-zen/minimax-m3.1-flash-free",
-      "opencode-zen/mimo-v2.6-flash-free"
+      "opencode-zen/glm-5.3-flash-free"
     ],
     "slow": [
-      "opencode-zen/glm-5.3-flash-free",
-      "opencode-zen/muse-spark-1.3-contributor-free",
-      "opencode-zen/deepseek-v4.1-flash-free",
-      "opencode-zen/minimax-m3.1-flash-free",
-      "opencode-zen/mimo-v2.6-flash-free"
+      "opencode-zen/glm-5.3-flash-free"
     ],
     "smol": [
-      "opencode-zen/hy3-free",
-      "opencode-zen/mimo-v2.5-free",
-      "opencode-zen/glm-5.3-flash-free",
-      "opencode-zen/deepseek-v4.1-flash-free",
-      "opencode-zen/minimax-m3.1-flash-free",
-      "opencode-zen/mimo-v2.6-flash-free",
-      "opencode-zen/muse-spark-1.3-contributor-free"
+      "opencode-zen/deepseek-v4.1-flash-free"
     ],
     "tiny": [
-      "opencode-zen/hy3-free",
-      "opencode-zen/mimo-v2.5-free",
-      "opencode-zen/glm-5.3-flash-free",
-      "opencode-zen/deepseek-v4.1-flash-free",
-      "opencode-zen/minimax-m3.1-flash-free",
-      "opencode-zen/mimo-v2.6-flash-free",
-      "opencode-zen/muse-spark-1.3-contributor-free"
+      "opencode-zen/deepseek-v4.1-flash-free"
     ],
     "designer": [
-      "opencode-zen/glm-5.3-flash-free",
-      "opencode-zen/muse-spark-1.3-contributor-free",
-      "opencode-zen/deepseek-v4.1-flash-free",
-      "opencode-zen/minimax-m3.1-flash-free",
-      "opencode-zen/mimo-v2.6-flash-free"
+      "opencode-zen/glm-5.3-flash-free"
     ],
     "vision": [
-      "opencode-zen/hy3-free",
-      "opencode-zen/glm-5.3-flash-free",
-      "opencode-zen/deepseek-v4.1-flash-free",
-      "opencode-zen/minimax-m3.1-flash-free",
-      "opencode-zen/mimo-v2.6-flash-free",
-      "opencode-zen/muse-spark-1.3-contributor-free"
+      "opencode-zen/glm-5.3-flash-free"
     ],
     "advisor": [
-      "opencode-zen/glm-5.3-flash-free",
-      "opencode-zen/muse-spark-1.3-contributor-free",
-      "opencode-zen/deepseek-v4.1-flash-free",
-      "opencode-zen/minimax-m3.1-flash-free",
-      "opencode-zen/mimo-v2.6-flash-free"
+      "opencode-zen/glm-5.3-flash-free"
     ],
     "commit": [
-      "opencode-zen/mimo-v2.5-free",
-      "opencode-zen/hy3-free",
-      "opencode-zen/glm-5.3-flash-free",
-      "opencode-zen/deepseek-v4.1-flash-free",
-      "opencode-zen/minimax-m3.1-flash-free",
-      "opencode-zen/mimo-v2.6-flash-free",
-      "opencode-zen/muse-spark-1.3-contributor-free"
+      "opencode-zen/deepseek-v4.1-flash-free"
     ]
   }
 }
