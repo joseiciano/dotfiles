@@ -2,7 +2,7 @@
   "modelRoles": {
     "default": "anthropic/claude-opus-5-5",
     "plan": "anthropic/claude-opus-5-5",
-    "task": "anthropic/claude-sonnet-5-5",
+    "task": "opencode-zen/glm-5.3-flash-free",
     "slow": "anthropic/claude-opus-5-5",
     "smol": "opencode-zen/hy3-free",
     "tiny": "opencode-zen/hy3-free",
@@ -14,7 +14,11 @@
   "fallbackChains": {
     "default": [],
     "plan": [],
-    "task": [],
+    "task": [
+      "opencode-zen/glm-5.3-flash-free",
+      "opencode-zen/muse-spark-1.3-contributor-free",
+      "anthropic/claude-sonnet-5-5"
+    ],
     "slow": [],
     "smol": [
       "opencode-zen/hy3-free",
