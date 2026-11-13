@@ -62,9 +62,26 @@ alias new-wt-branch='$HOME/dotfiles/scripts/new-worktree-branch.sh'
 alias mako-new-wt="new-wt-branch mako --prompt --agent orchestration"
 alias mako-delete-wt="$HOME/dotfiles/scripts/delete-worktree-branch.sh mako"
 
-# `omp <profile> [args]` loads ai-clis/global-ai/setup/omp-specific/model-profiles/<profile>.json
+# `omp <profile> [args]` loads ai-clis/global-ai/setup/omp-specific/model-profiles/<profile>.json for one run.
+# `omp set <profile>` writes that profile's models into ~/.omp/agent/config.yml.
 omp() {
-  local profile="$HOME/dotfiles/ai-clis/global-ai/setup/omp-specific/model-profiles/$1.json"
+  local dir="$HOME/dotfiles/ai-clis/global-ai/setup/omp-specific/model-profiles"
+  if [[ "$1" == set ]]; then
+    local file="$dir/$2.json"
+    if [[ -z "$2" || ! -f "$file" ]]; then
+      echo "usage: omp set <profile>  (profiles: $(cd "$dir" && ls *.json | sed 's/\.json$//' | tr '\n' ' '))" >&2
+      return 1
+    fi
+    local key current
+    for key in modelRoles retry.fallbackChains; do
+      current=$(PI_CONFIG_FILES= command omp config get "$key") || return 1
+      [[ "$current" == "{"* ]] || current='{}'
+      command omp config set "$key" \
+        "$(jq -c --arg key "$key" --argjson cur "$current" '$cur + getpath($key | split("."))' "$file")" || return 1
+    done
+    return
+  fi
+  local profile="$dir/$1.json"
   if [[ -n "$1" && -f "$profile" ]]; then
     shift
     command omp --config "$profile" "$@"
