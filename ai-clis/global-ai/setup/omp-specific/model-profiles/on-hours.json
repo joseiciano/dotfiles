@@ -11,28 +11,30 @@
     "advisor": "anthropic/claude-opus-5-5",
     "commit": "opencode-zen/minimax-m3.1-flash-free"
   },
-  "fallbackChains": {
-    "default": [],
-    "plan": [],
-    "task": [
-      "opencode-zen/glm-5.3-flash-free",
-      "anthropic/claude-sonnet-5-5"
-    ],
-    "slow": [],
-    "smol": [
-      "opencode-zen/mimo-v2.6-flash-free",
-      "anthropic/claude-haiku-5-5"
-    ],
-    "tiny": [
-      "opencode-zen/mimo-v2.6-flash-free",
-      "anthropic/claude-haiku-5-5"
-    ],
-    "designer": [],
-    "vision": [],
-    "advisor": [],
-    "commit": [
-      "opencode-zen/minimax-m3.1-flash-free",
-      "anthropic/claude-haiku-5-5"
-    ]
+  "retry": {
+    "fallbackChains": {
+      "default": [],
+      "plan": [],
+      "task": [
+        "opencode-zen/glm-5.3-flash-free",
+        "anthropic/claude-sonnet-5-5"
+      ],
+      "slow": [],
+      "smol": [
+        "opencode-zen/mimo-v2.6-flash-free",
+        "anthropic/claude-haiku-5-5"
+      ],
+      "tiny": [
+        "opencode-zen/mimo-v2.6-flash-free",
+        "anthropic/claude-haiku-5-5"
+      ],
+      "designer": [],
+      "vision": [],
+      "advisor": [],
+      "commit": [
+        "opencode-zen/minimax-m3.1-flash-free",
+        "anthropic/claude-haiku-5-5"
+      ]
+    }
   }
 }

@@ -61,6 +61,17 @@ alias init-ts='$HOME/dotfiles/scripts/init-ts.sh'
 alias new-wt-branch='$HOME/dotfiles/scripts/new-worktree-branch.sh'
 alias mako-new-wt="new-wt-branch mako --prompt --agent orchestration"
 alias mako-delete-wt="$HOME/dotfiles/scripts/delete-worktree-branch.sh mako"
+
+# `omp <profile> [args]` loads ai-clis/global-ai/setup/omp-specific/model-profiles/<profile>.json
+omp() {
+  local profile="$HOME/dotfiles/ai-clis/global-ai/setup/omp-specific/model-profiles/$1.json"
+  if [[ -n "$1" && -f "$profile" ]]; then
+    shift
+    command omp --config "$profile" "$@"
+  else
+    command omp "$@"
+  fi
+}
 alias claude='claude --append-system-prompt-file "$HOME/dotfiles/ai-clis/global-ai/output/claude/APPEND_SYSTEM.md"'
 
 # Editor

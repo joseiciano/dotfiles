@@ -43,6 +43,31 @@ do
   end
 end
 
+local tools = {
+  pi = {
+    cmd = { "omp" },
+  },
+  reasonix = {
+    cmd = { "reasonix" },
+  },
+  mimocode = {
+    cmd = { "mimo" },
+  },
+}
+do
+  local dir = vim.fn.expand("$HOME") .. "/dotfiles/ai-clis/global-ai/setup/omp-specific/model-profiles"
+  for _, file in ipairs(vim.fn.glob(dir .. "/*.json", false, true)) do
+    local name = vim.fn.fnamemodify(file, ":t:r")
+    tools["omp-" .. name] = {
+      cmd = { "omp", "--config", file },
+      is_proc = "\\<omp\\>.*model-profiles/" .. vim.fn.escape(name, ".") .. "\\.json",
+      resume = { "--resume" },
+      continue = { "--continue" },
+      native_scroll = false,
+    }
+  end
+end
+
 return {
   "folke/sidekick.nvim",
   opts = {
@@ -58,17 +83,7 @@ return {
         backend = "tmux",
         enabled = false,
       },
-      tools = {
-        pi = {
-          cmd = { "omp" },
-        },
-        reasonix = {
-          cmd = { "reasonix" },
-        },
-        mimocode = {
-          cmd = { "mimo" },
-        },
-      },
+      tools = tools,
     },
   },
   keys = {
