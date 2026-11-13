@@ -1,14 +1,14 @@
 {
   "modelRoles": {
-    "default": "anthropic/claude-opus-5-5",
-    "plan": "anthropic/claude-opus-5-5",
+    "default": "claude-bridge/claude-opus-5-5",
+    "plan": "claude-bridge/claude-opus-5-5",
     "task": "opencode-zen/glm-5.3-flash-free",
     "slow": "opencode-zen/glm-5.3-flash-free",
     "smol": "opencode-zen/mimo-v2.6-flash-free",
     "tiny": "opencode-zen/mimo-v2.6-flash-free",
-    "designer": "anthropic/claude-sonnet-5-5",
+    "designer": "claude-bridge/claude-sonnet-5-5",
     "vision": "opencode-zen/glm-5.3-flash-free",
-    "advisor": "anthropic/claude-opus-5-5",
+    "advisor": "claude-bridge/claude-opus-5-5",
     "commit": "opencode-zen/mimo-v2.6-flash-free"
   },
   "retry": {
@@ -24,24 +24,24 @@
         "cloudflare-ai-gateway/workers-ai/@cf/zai-org/glm-5.3-flash"
       ],
       "task": [
-        "anthropic/claude-sonnet-5-5",
+        "claude-bridge/claude-sonnet-5-5",
         "openai/gpt-6-luna",
         "cloudflare-ai-gateway/workers-ai/@cf/deepseek-ai/deepseek-v4.1-flash-1017"
       ],
       "slow": [
         "openai/gpt-6.1-sol",
-        "anthropic/claude-opus-5-5",
+        "claude-bridge/claude-opus-5-5",
         "cloudflare-ai-gateway/workers-ai/@cf/zai-org/glm-5.3-flash",
         "cloudflare-ai-gateway/workers-ai/@cf/deepseek-ai/deepseek-v4-pro-0813"
       ],
       "smol": [
         "openai/gpt-6-luna",
-        "anthropic/claude-haiku-5-5",
+        "claude-bridge/claude-haiku-5-5",
         "cloudflare-ai-gateway/workers-ai/@cf/deepseek-ai/deepseek-v4.1-flash-1017"
       ],
       "tiny": [
         "openai/gpt-6-luna",
-        "anthropic/claude-haiku-5-5",
+        "claude-bridge/claude-haiku-5-5",
         "cloudflare-ai-gateway/workers-ai/@cf/deepseek-ai/deepseek-v4.1-flash-1017"
       ],
       "designer": [
@@ -51,7 +51,7 @@
       ],
       "vision": [
         "openai/gpt-6-luna",
-        "anthropic/claude-sonnet-5-5",
+        "claude-bridge/claude-sonnet-5-5",
         "cloudflare-ai-gateway/workers-ai/@cf/moonshotai/kimi-k2.6"
       ],
       "advisor": [
@@ -61,7 +61,7 @@
       ],
       "commit": [
         "openai/gpt-6-luna",
-        "anthropic/claude-haiku-5-5",
+        "claude-bridge/claude-haiku-5-5",
         "cloudflare-ai-gateway/workers-ai/@cf/deepseek-ai/deepseek-v4.1-flash-1017"
       ]
     }

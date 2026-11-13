@@ -1,14 +1,14 @@
 {
   "modelRoles": {
-    "default": "anthropic/claude-opus-5-5",
-    "plan": "anthropic/claude-opus-5-5",
+    "default": "claude-bridge/claude-opus-5-5",
+    "plan": "claude-bridge/claude-opus-5-5",
     "task": "opencode-zen/glm-5.3-flash-free",
-    "slow": "anthropic/claude-opus-5-5",
+    "slow": "claude-bridge/claude-opus-5-5",
     "smol": "opencode-zen/mimo-v2.6-flash-free",
     "tiny": "opencode-zen/mimo-v2.6-flash-free",
     "designer": "opencode-zen/glm-5.3-flash-free",
     "vision": "opencode-zen/glm-5.3-flash-free",
-    "advisor": "anthropic/claude-opus-5-5",
+    "advisor": "claude-bridge/claude-opus-5-5",
     "commit": "opencode-zen/minimax-m3.1-flash-free"
   },
   "retry": {
@@ -27,7 +27,7 @@
       ],
       "task": [
         "opencode-zen/glm-5.3-flash-free",
-        "anthropic/claude-sonnet-5-5",
+        "claude-bridge/claude-sonnet-5-5",
         "cloudflare-ai-gateway/workers-ai/@cf/zai-org/glm-5.3-flash",
         "cloudflare-ai-gateway/workers-ai/@cf/deepseek-ai/deepseek-v4.1-flash-1017",
         "cloudflare-ai-gateway/workers-ai/@cf/moonshotai/kimi-k2.7-code"
@@ -40,27 +40,27 @@
       ],
       "smol": [
         "opencode-zen/mimo-v2.6-flash-free",
-        "anthropic/claude-haiku-5-5",
+        "claude-bridge/claude-haiku-5-5",
         "cloudflare-ai-gateway/workers-ai/@cf/deepseek-ai/deepseek-v4.1-flash-1017",
         "cloudflare-ai-gateway/workers-ai/@cf/deepseek-ai/deepseek-v4-flash-0731",
         "cloudflare-ai-gateway/workers-ai/@cf/moonshotai/kimi-k2.6"
       ],
       "tiny": [
         "opencode-zen/mimo-v2.6-flash-free",
-        "anthropic/claude-haiku-5-5",
+        "claude-bridge/claude-haiku-5-5",
         "cloudflare-ai-gateway/workers-ai/@cf/deepseek-ai/deepseek-v4.1-flash-1017",
         "cloudflare-ai-gateway/workers-ai/@cf/deepseek-ai/deepseek-v4-flash-0731",
         "cloudflare-ai-gateway/workers-ai/@cf/moonshotai/kimi-k2.6"
       ],
       "designer": [
         "opencode-zen/glm-5.3-flash-free",
-        "anthropic/claude-sonnet-5-5",
+        "claude-bridge/claude-sonnet-5-5",
         "cloudflare-ai-gateway/workers-ai/@cf/moonshotai/kimi-k2.7-code",
         "cloudflare-ai-gateway/workers-ai/@cf/qwen/qwen3.8-27b"
       ],
       "vision": [
         "opencode-zen/glm-5.3-flash-free",
-        "anthropic/claude-sonnet-5-5",
+        "claude-bridge/claude-sonnet-5-5",
         "cloudflare-ai-gateway/workers-ai/@cf/moonshotai/kimi-k2.6",
         "cloudflare-ai-gateway/workers-ai/@cf/qwen/qwen3.8-27b"
       ],
@@ -71,7 +71,7 @@
       ],
       "commit": [
         "opencode-zen/minimax-m3.1-flash-free",
-        "anthropic/claude-haiku-5-5",
+        "claude-bridge/claude-haiku-5-5",
         "cloudflare-ai-gateway/workers-ai/@cf/deepseek-ai/deepseek-v4.1-flash-1017",
         "cloudflare-ai-gateway/workers-ai/@cf/moonshotai/kimi-k2.6",
         "cloudflare-ai-gateway/workers-ai/@cf/qwen/qwen3.8-27b"

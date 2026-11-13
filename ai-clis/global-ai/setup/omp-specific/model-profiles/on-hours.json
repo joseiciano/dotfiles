@@ -1,14 +1,14 @@
 {
   "modelRoles": {
-    "default": "anthropic/claude-opus-5-5",
-    "plan": "anthropic/claude-opus-5-5",
+    "default": "claude-bridge/claude-opus-5-5",
+    "plan": "claude-bridge/claude-opus-5-5",
     "task": "opencode-zen/glm-5.3-flash-free",
-    "slow": "anthropic/claude-opus-5-5",
+    "slow": "claude-bridge/claude-opus-5-5",
     "smol": "opencode-zen/mimo-v2.6-flash-free",
     "tiny": "opencode-zen/mimo-v2.6-flash-free",
-    "designer": "anthropic/claude-sonnet-5-5",
-    "vision": "anthropic/claude-haiku-5-5",
-    "advisor": "anthropic/claude-opus-5-5",
+    "designer": "claude-bridge/claude-sonnet-5-5",
+    "vision": "claude-bridge/claude-haiku-5-5",
+    "advisor": "claude-bridge/claude-opus-5-5",
     "commit": "opencode-zen/minimax-m3.1-flash-free"
   },
   "retry": {
@@ -17,23 +17,23 @@
       "plan": [],
       "task": [
         "opencode-zen/glm-5.3-flash-free",
-        "anthropic/claude-sonnet-5-5"
+        "claude-bridge/claude-sonnet-5-5"
       ],
       "slow": [],
       "smol": [
         "opencode-zen/mimo-v2.6-flash-free",
-        "anthropic/claude-haiku-5-5"
+        "claude-bridge/claude-haiku-5-5"
       ],
       "tiny": [
         "opencode-zen/mimo-v2.6-flash-free",
-        "anthropic/claude-haiku-5-5"
+        "claude-bridge/claude-haiku-5-5"
       ],
       "designer": [],
       "vision": [],
       "advisor": [],
       "commit": [
         "opencode-zen/minimax-m3.1-flash-free",
-        "anthropic/claude-haiku-5-5"
+        "claude-bridge/claude-haiku-5-5"
       ]
     }
   }
