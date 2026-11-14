@@ -1,10 +1,10 @@
 ---
-name: spec
+name: show-spec
 description: Show the spec for the current branch from the knowledge base, or say it is not made yet.
 disable-model-invocation: true
 ---
 
-# Spec
+# Show Spec
 
 Show the spec for the branch checked out in the current worktree. Specs live in the personal knowledge base, outside the repo.
 
