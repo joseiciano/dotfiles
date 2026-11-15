@@ -1,0 +1,61 @@
+{
+  "modelRoles": {
+    "default": "openai/gpt-6.1-sol",
+    "plan": "openai/gpt-6.1-sol",
+    "task": "opencode-zen/glm-5.3-flash-free",
+    "slow": "opencode-zen/glm-5.3-flash-free",
+    "smol": "opencode-zen/mimo-v2.6-flash-free",
+    "tiny": "opencode-zen/mimo-v2.6-flash-free",
+    "designer": "openai-codex/gpt-6-luna",
+    "vision": "opencode-zen/glm-5.3-flash-free",
+    "advisor": "openai/gpt-6.1-sol",
+    "commit": "opencode-zen/mimo-v2.6-flash-free"
+  },
+  "retry": {
+    "fallbackChains": {
+      "default": [
+        "opencode-zen/glm-5.3-flash-free",
+        "cloudflare-ai-gateway/workers-ai/@cf/zai-org/glm-5.3-flash"
+      ],
+      "plan": [
+        "opencode-zen/glm-5.3-flash-free",
+        "cloudflare-ai-gateway/workers-ai/@cf/zai-org/glm-5.3-flash"
+      ],
+      "task": [
+        "openai-codex/gpt-6-luna",
+        "cloudflare-ai-gateway/workers-ai/@cf/deepseek-ai/deepseek-v4.1-flash-1017"
+      ],
+      "slow": [
+        "openai/gpt-6.1-sol",
+        "cloudflare-ai-gateway/workers-ai/@cf/zai-org/glm-5.3-flash",
+        "cloudflare-ai-gateway/workers-ai/@cf/deepseek-ai/deepseek-v4-pro-0813"
+      ],
+      "smol": [
+        "openai/gpt-6-luna",
+        "cloudflare-ai-gateway/workers-ai/@cf/deepseek-ai/deepseek-v4.1-flash-1017"
+      ],
+      "tiny": [
+        "openai/gpt-6-luna",
+        "cloudflare-ai-gateway/workers-ai/@cf/deepseek-ai/deepseek-v4.1-flash-1017"
+      ],
+      "designer": [
+        "openai/gpt-6.1-terra",
+        "opencode-zen/glm-5.3-flash-free",
+        "cloudflare-ai-gateway/workers-ai/@cf/zai-org/glm-5.3-flash"
+      ],
+      "vision": [
+        "openai/gpt-6-luna",
+        "cloudflare-ai-gateway/workers-ai/@cf/moonshotai/kimi-k2.6"
+      ],
+      "advisor": [
+        "openai/gpt-6.1-sol",
+        "opencode-zen/glm-5.3-flash-free",
+        "cloudflare-ai-gateway/workers-ai/@cf/zai-org/glm-5.3-flash"
+      ],
+      "commit": [
+        "openai/gpt-6-luna",
+        "cloudflare-ai-gateway/workers-ai/@cf/deepseek-ai/deepseek-v4.1-flash-1017"
+      ]
+    }
+  }
+}
