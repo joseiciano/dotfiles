@@ -2,25 +2,25 @@
   "modelRoles": {
     "default": "claude-bridge/claude-opus-5-5",
     "plan": "claude-bridge/claude-opus-5-5",
-    "task": "opencode-zen/glm-5.3-flash-free",
-    "slow": "opencode-zen/glm-5.3-flash-free",
-    "smol": "opencode-zen/mimo-v2.6-flash-free",
-    "tiny": "opencode-zen/mimo-v2.6-flash-free",
+    "task": "opencode-go/deepseek-v4.1-flash",
+    "slow": "opencode-go/deepseek-v4.1-flash",
+    "smol": "opencode-go/deepseek-v4.1-flash",
+    "tiny": "opencode-go/deepseek-v4.1-flash",
     "designer": "claude-bridge/claude-sonnet-5-5",
-    "vision": "opencode-zen/glm-5.3-flash-free",
+    "vision": "opencode-go/deepseek-v4.1-flash",
     "advisor": "claude-bridge/claude-opus-5-5",
-    "commit": "opencode-zen/mimo-v2.6-flash-free"
+    "commit": "opencode-go/deepseek-v4.1-flash"
   },
   "retry": {
     "fallbackChains": {
       "default": [
         "openai/gpt-6.1-sol",
-        "opencode-zen/glm-5.3-flash-free",
+        "opencode-go/deepseek-v4.1-flash",
         "cloudflare-ai-gateway/workers-ai/@cf/zai-org/glm-5.3-flash"
       ],
       "plan": [
         "openai/gpt-6.1-sol",
-        "opencode-zen/glm-5.3-flash-free",
+        "opencode-go/deepseek-v4.1-flash",
         "cloudflare-ai-gateway/workers-ai/@cf/zai-org/glm-5.3-flash"
       ],
       "task": [
@@ -46,7 +46,7 @@
       ],
       "designer": [
         "openai/gpt-6.1-terra",
-        "opencode-zen/glm-5.3-flash-free",
+        "opencode-go/deepseek-v4.1-flash",
         "cloudflare-ai-gateway/workers-ai/@cf/zai-org/glm-5.3-flash"
       ],
       "vision": [
@@ -56,7 +56,7 @@
       ],
       "advisor": [
         "openai/gpt-6.1-sol",
-        "opencode-zen/glm-5.3-flash-free",
+        "opencode-go/deepseek-v4.1-flash",
         "cloudflare-ai-gateway/workers-ai/@cf/zai-org/glm-5.3-flash"
       ],
       "commit": [

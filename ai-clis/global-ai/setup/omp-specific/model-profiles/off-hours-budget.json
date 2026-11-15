@@ -1,15 +1,15 @@
 {
   "modelRoles": {
     "default": "cloudflare-ai-gateway/workers-ai/@cf/zai-org/glm-5.3-flash",
-    "plan": "opencode-zen/glm-5.3-flash-free",
-    "task": "opencode-zen/glm-5.3-flash-free",
-    "slow": "opencode-zen/glm-5.3-flash-free",
-    "smol": "opencode-zen/mimo-v2.6-flash-free",
-    "tiny": "opencode-zen/mimo-v2.6-flash-free",
+    "plan": "opencode-go/deepseek-v4.1-flash",
+    "task": "opencode-go/deepseek-v4.1-flash",
+    "slow": "opencode-go/deepseek-v4.1-flash",
+    "smol": "opencode-go/deepseek-v4.1-flash",
+    "tiny": "opencode-go/deepseek-v4.1-flash",
     "designer": "cloudflare-ai-gateway/workers-ai/@cf/moonshotai/kimi-k2.7-code",
-    "vision": "opencode-zen/glm-5.3-flash-free",
+    "vision": "opencode-go/deepseek-v4.1-flash",
     "advisor": "cloudflare-ai-gateway/workers-ai/@cf/zai-org/glm-5.3-flash",
-    "commit": "opencode-zen/minimax-m3.1-flash-free"
+    "commit": "opencode-go/deepseek-v4.1-flash"
   },
   "retry": {
     "fallbackChains": {
