@@ -2,37 +2,37 @@
   "modelRoles": {
     "default": "claude-bridge/claude-opus-5-5",
     "plan": "claude-bridge/claude-opus-5-5",
-    "task": "opencode-zen/glm-5.3-flash-free",
+    "task": "opencode-go/deepseek-v4.1-flash",
     "slow": "claude-bridge/claude-opus-5-5",
-    "smol": "opencode-zen/mimo-v2.6-flash-free",
-    "tiny": "opencode-zen/mimo-v2.6-flash-free",
+    "smol": "opencode-go/deepseek-v4.1-flash",
+    "tiny": "opencode-go/deepseek-v4.1-flash",
     "designer": "claude-bridge/claude-sonnet-5-5",
     "vision": "claude-bridge/claude-haiku-5-5",
     "advisor": "claude-bridge/claude-opus-5-5",
-    "commit": "opencode-zen/minimax-m3.1-flash-free"
+    "commit": "opencode-go/deepseek-v4.1-flash"
   },
   "retry": {
     "fallbackChains": {
       "default": [],
       "plan": [],
       "task": [
-        "opencode-zen/glm-5.3-flash-free",
+        "opencode-go/deepseek-v4.1-flash",
         "claude-bridge/claude-sonnet-5-5"
       ],
       "slow": [],
       "smol": [
-        "opencode-zen/mimo-v2.6-flash-free",
+        "opencode-go/deepseek-v4.1-flash",
         "claude-bridge/claude-haiku-5-5"
       ],
       "tiny": [
-        "opencode-zen/mimo-v2.6-flash-free",
+        "opencode-go/deepseek-v4.1-flash",
         "claude-bridge/claude-haiku-5-5"
       ],
       "designer": [],
       "vision": [],
       "advisor": [],
       "commit": [
-        "opencode-zen/minimax-m3.1-flash-free",
+        "opencode-go/deepseek-v4.1-flash",
         "claude-bridge/claude-haiku-5-5"
       ]
     }
