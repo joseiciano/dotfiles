@@ -2,7 +2,7 @@
 
 main() {
   local dir=~/dotfiles/scripts
-  local keys='j,k,g,G,q,i,x,r,h,l,/'
+  local keys='j,k,g,G,q,i,x,r,h,l,left,right,/'
   local lbl_s=$'\e[1;7m Sessions \e[0m│ Windows '
   local lbl_w=$'\e[0m Sessions │\e[1;7m Windows \e[0m'
 
@@ -23,8 +23,8 @@ main() {
       --bind "j:down,k:up,g:first,G:last,q:abort,i:show-input+unbind($keys)" \
       --bind "/:show-input+unbind($keys)" \
       --bind "esc:transform:[ \"\$FZF_INPUT_STATE\" = hidden ] && echo abort || echo \"hide-input+clear-query+rebind($keys)\"" \
-      --bind "h:execute-silent(echo sessions > \"\$SESH_STATE\")+change-border-label($lbl_s)+reload($dir/tmux-sesh-list.sh sessions)" \
-      --bind "l:execute-silent(echo windows > \"\$SESH_STATE\")+change-border-label($lbl_w)+reload($dir/tmux-sesh-list.sh windows)" \
+      --bind "h,left:execute-silent(echo sessions > \"\$SESH_STATE\")+change-border-label($lbl_s)+reload($dir/tmux-sesh-list.sh sessions)" \
+      --bind "l,right:execute-silent(echo windows > \"\$SESH_STATE\")+change-border-label($lbl_w)+reload($dir/tmux-sesh-list.sh windows)" \
       --bind "r:execute($dir/tmux-sesh-action.sh rename {})+reload($dir/tmux-sesh-list.sh)" \
       --bind "x:execute($dir/tmux-sesh-action.sh kill {})+reload($dir/tmux-sesh-list.sh)" \
       --bind "ctrl-a:execute-silent(echo sessions > \"\$SESH_STATE\")+change-border-label($lbl_s)+change-prompt(⚡  )+reload($dir/tmux-sesh-list.sh sessions)" \
