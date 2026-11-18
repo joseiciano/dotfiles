@@ -116,7 +116,7 @@ items:
         command: "neww -c #{pane_current_path}"
       - separator: true
       - name: +Layout
-        key: l
+        key: r
         menu:
           - name: Next
             key: l
@@ -137,14 +137,15 @@ items:
           - name: Vertical main
             key: V
             command: selectl main-vertical
-      - name: Rotate
-        key: o
-        command: rotatew
-        transient: true
-      - name: Rotate reverse
-        key: O
-        command: rotatew -D
-        transient: true
+          - separator: true
+          - name: Rotate
+            key: o
+            command: rotatew
+            transient: true
+          - name: Rotate reverse
+            key: O
+            command: rotatew -D
+            transient: true
       - separator: true
       - name: Rename
         key: R
