@@ -114,10 +114,10 @@ items:
       - name: New
         key: c
         command: "neww -c #{pane_current_path}"
+      - separator: true
       - name: List Windows
         key: l
         command: run-shell "~/dotfiles/scripts/tmux-sesh.sh windows"
-      - separator: true
       - name: +Layout
         key: r
         menu:
