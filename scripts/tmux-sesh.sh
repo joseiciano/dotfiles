@@ -21,9 +21,9 @@ main() {
   sel=$(
     "$dir/tmux-sesh-list.sh" "$start" | fzf-tmux -p 90%,90% \
       --no-sort --ansi --border-label "$lbl_start" --border-label-pos 3 --prompt '⚡  ' \
-      --header '  h/l tabs  j/k move  / search  r rename  x kill  q quit | ^a all ^t tmux ^g configs ^x zoxide ^f find' \
+      --header '  tab/h/l switch  j/k move  / search  r rename  x kill  q quit | ^a all ^t tmux ^g configs ^x zoxide ^f find' \
       --no-input --layout reverse \
-      --bind 'tab:down,btab:up' \
+      --bind "tab:transform:$dir/tmux-sesh-toggle.sh" --bind "btab:transform:$dir/tmux-sesh-toggle.sh" \
       --bind "j:down,k:up,g:first,G:last,q:abort,i:show-input+unbind($keys)" \
       --bind "/:show-input+unbind($keys)" \
       --bind "esc:transform:[ \"\$FZF_INPUT_STATE\" = hidden ] && echo abort || echo \"hide-input+clear-query+rebind($keys)\"" \
