@@ -16,7 +16,7 @@ main() {
   local sel
   sel=$(
     "$dir/tmux-sesh-list.sh" sessions | fzf-tmux -p 90%,90% \
-      --no-sort --ansi --border-label "$lbl_s" --prompt '⚡  ' \
+      --no-sort --ansi --border-label "$lbl_s" --border-label-pos 3 --prompt '⚡  ' \
       --header '  h/l tabs  j/k move  / search  r rename  x kill  q quit | ^a all ^t tmux ^g configs ^x zoxide ^f find' \
       --no-input --layout reverse \
       --bind 'tab:down,btab:up' \
