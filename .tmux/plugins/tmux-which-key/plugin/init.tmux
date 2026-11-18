@@ -111,7 +111,7 @@ Rename "r" rename'
 
 set -g @wk_menu_workmux \
 'Sidebar "s" "run-shell \"workmux sidebar\"" \
-Dashboard "d" "run-shell \"workmux dashboard\"" \
+Dashboard "d" "display-popup -E -w 90% -h 90% \"workmux dashboard\"" \
 Resurrect "l" "run-shell \"workmux resurrect\"" \
 "New Worktree" "n" "command-prompt -p \"Worktree name:\" { run-shell \"workmux add %%\" }" \
 "Rename Worktree" "r" "command-prompt -p \"Worktree name:\" { run-shell \"workmux rename %%\" }" \

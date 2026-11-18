@@ -295,7 +295,7 @@ items:
         command: run-shell "workmux sidebar"
       - name: Dashboard
         key: d
-        command: run-shell "workmux dashboard"
+        command: display-popup -E -w 90% -h 90% "workmux dashboard"
       - name: Resurrect
         key: l
         command: run-shell "workmux resurrect"
