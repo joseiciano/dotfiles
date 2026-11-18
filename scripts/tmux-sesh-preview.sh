@@ -1,11 +1,19 @@
 #!/bin/bash
-n="$1"
+line="$1"
+icon='▣'
 
-if ! tmux has-session -t "=$n" 2>/dev/null; then
-  exec sesh preview "$n"
+if [[ $line == "$icon "* ]]; then
+  read -r _ idx _ <<<"$line"
+  target="=$SESH_CUR:$idx"
+else
+  name="${line#* }"
+  if ! tmux has-session -t "=$name" 2>/dev/null; then
+    exec sesh preview "$name"
+  fi
+  target="=$name:^"
 fi
 
-tmux capture-pane -p -t "=$n:^" | python3 -c '
+tmux capture-pane -p -t "$target" | python3 -c '
 import os, sys
 w = int(os.environ.get("FZF_PREVIEW_COLUMNS", 80))
 h = int(os.environ.get("FZF_PREVIEW_LINES", 40))
