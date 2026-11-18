@@ -66,7 +66,7 @@ items:
     command: select-window -t :9
   - name: List Windows
     key: "l"
-    command: run-shell "~/dotfiles/scripts/tmux-switch-or-create-pane.sh"
+    command: run-shell "~/dotfiles/scripts/tmux-sesh.sh windows"
   - separator: true
   - name: +Windows
     key: w

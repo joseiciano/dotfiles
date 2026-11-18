@@ -6,17 +6,21 @@ main() {
   local lbl_s=$'\e[1;7m Sessions \e[0m│ Windows '
   local lbl_w=$'\e[0m Sessions │\e[1;7m Windows \e[0m'
 
+  local start="${1:-sessions}"
+  local lbl_start="$lbl_s"
+  [ "$start" = windows ] && lbl_start="$lbl_w"
+
   export SESH_CUR
   SESH_CUR=$(tmux display-message -p '#S')
   export SESH_STATE
   SESH_STATE=$(mktemp)
-  echo sessions > "$SESH_STATE"
+  echo "$start" > "$SESH_STATE"
   trap 'rm -f "$SESH_STATE"' EXIT
 
   local sel
   sel=$(
-    "$dir/tmux-sesh-list.sh" sessions | fzf-tmux -p 90%,90% \
-      --no-sort --ansi --border-label "$lbl_s" --border-label-pos 3 --prompt '⚡  ' \
+    "$dir/tmux-sesh-list.sh" "$start" | fzf-tmux -p 90%,90% \
+      --no-sort --ansi --border-label "$lbl_start" --border-label-pos 3 --prompt '⚡  ' \
       --header '  h/l tabs  j/k move  / search  r rename  x kill  q quit | ^a all ^t tmux ^g configs ^x zoxide ^f find' \
       --no-input --layout reverse \
       --bind 'tab:down,btab:up' \
@@ -47,4 +51,4 @@ main() {
   fi
 }
 
-main
+main "$@"
