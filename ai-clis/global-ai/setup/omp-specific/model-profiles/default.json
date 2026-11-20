@@ -15,13 +15,11 @@
     "fallbackChains": {
       "default": [
         "openai-codex/gpt-6.1-sol",
-        "opencode-go/deepseek-v4.1-flash",
-        "cloudflare-ai-gateway/workers-ai/@cf/zai-org/glm-5.3-flash"
+        "opencode-go/deepseek-v4.1-flash"
       ],
       "plan": [
         "openai-codex/gpt-6.1-sol",
-        "opencode-go/deepseek-v4.1-flash",
-        "cloudflare-ai-gateway/workers-ai/@cf/zai-org/glm-5.3-flash"
+        "opencode-go/deepseek-v4.1-flash"
       ],
       "task": [
         "claude-bridge/claude-sonnet-5-5",
@@ -31,7 +29,7 @@
       "slow": [
         "openai-codex/gpt-6.1-sol",
         "claude-bridge/claude-opus-5-5",
-        "cloudflare-ai-gateway/workers-ai/@cf/zai-org/glm-5.3-flash",
+        "cloudflare-ai-gateway/workers-ai/@cf/deepseek-ai/deepseek-v4.1-flash-1017",
         "cloudflare-ai-gateway/workers-ai/@cf/deepseek-ai/deepseek-v4-pro-0813"
       ],
       "smol": [
@@ -46,8 +44,7 @@
       ],
       "designer": [
         "openai-codex/gpt-6.1-terra",
-        "opencode-go/deepseek-v4.1-flash",
-        "cloudflare-ai-gateway/workers-ai/@cf/zai-org/glm-5.3-flash"
+        "opencode-go/deepseek-v4.1-flash"
       ],
       "vision": [
         "openai-codex/gpt-6-luna",
@@ -56,8 +53,7 @@
       ],
       "advisor": [
         "openai-codex/gpt-6.1-sol",
-        "opencode-go/deepseek-v4.1-flash",
-        "cloudflare-ai-gateway/workers-ai/@cf/zai-org/glm-5.3-flash"
+        "opencode-go/deepseek-v4.1-flash"
       ],
       "commit": [
         "openai-codex/gpt-6-luna",
