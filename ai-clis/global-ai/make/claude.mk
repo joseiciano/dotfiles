@@ -1,4 +1,4 @@
-# Claude Code: agents, skills, commands, hooks, workflows and APPEND_SYSTEM.md
+# Claude Code: agents, skills, commands, hooks, workflows and CLAUDE.md
 # in output/claude, linked into the retained ai-clis/clis/claude/.claude folder,
 # which is linked to ~/.claude. This is the only build of skills and commands;
 # opencode and oh-my-pi read them from ~/.claude.
@@ -13,7 +13,7 @@ build-claude:
 	rm -rf $(CLAUDE_OUT)
 	mkdir -p $(CLAUDE_OUT)/commands $(CLAUDE_OUT)/workflows
 	$(RENDER) claude --out $(CLAUDE_OUT)/agents
-	$(RENDER) prompt $(APPEND_SYSTEM) $(CLAUDE_OUT)/APPEND_SYSTEM.md
+	$(RENDER) prompt $(APPEND_SYSTEM) $(CLAUDE_OUT)/CLAUDE.md
 	cp -R $(SETUP_DIR)/claude-specific/hooks $(CLAUDE_OUT)/hooks
 	if [ -d $(WORKFLOWS_SETUP) ]; then find $(WORKFLOWS_SETUP) -mindepth 2 -maxdepth 2 -name '*.js' -exec cp {} $(CLAUDE_OUT)/workflows/ \;; fi
 	bun $(SKILLS_SETUP)/copy-skills.js $(SKILLS_SETUP)/skills $(CLAUDE_OUT)/skills --references $(SETUP_DIR)/references
@@ -102,5 +102,10 @@ link-claude:
 	link_directory "$(CLAUDE_OUT)/commands" "$(CLAUDE_DIR)/commands"; \
 	link_directory "$(CLAUDE_OUT)/skills" "$(CLAUDE_DIR)/skills" per-entry; \
 	link_directory "$(CLAUDE_OUT)/workflows" "$(CLAUDE_DIR)/workflows"; \
+	if [ -e "$(CLAUDE_DIR)/CLAUDE.md" ] && [ ! -L "$(CLAUDE_DIR)/CLAUDE.md" ]; then \
+		echo "ERROR: refusing to replace existing path (move it aside first): $(CLAUDE_DIR)/CLAUDE.md" >&2; \
+		exit 1; \
+	fi; \
+	ln -sfn "$(CLAUDE_OUT)/CLAUDE.md" "$(CLAUDE_DIR)/CLAUDE.md"; \
 	link_home_dir "$(CLAUDE_DIR)" "$(HOME)/.claude"; \
-	echo "Linked Claude Code agents, commands, skills, and workflows into $$HOME/.claude."
+	echo "Linked Claude Code agents, commands, skills, workflows, and CLAUDE.md into $$HOME/.claude."

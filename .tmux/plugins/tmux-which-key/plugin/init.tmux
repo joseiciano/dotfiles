@@ -33,7 +33,10 @@ Tiled "t" "selectnl tiled" \
 Horizontal "h" "selectl even-horizontal" \
 Vertical "v" "selectl even-vertical" \
 "Horizontal main" "H" "selectl main-horizontal" \
-"Vertical main" "V" "selectl main-vertical"'
+"Vertical main" "V" "selectl main-vertical" \
+"" \
+Rotate "o" "rotatew ; show-wk-menu #{@wk_menu_layout}" \
+"Rotate reverse" "O" "rotatew -D ; show-wk-menu #{@wk_menu_layout}"'
 
 set -g @wk_menu_windows \
 '"Window 1" "1" "select-window -t :1" \
@@ -51,10 +54,9 @@ Choose "w" "choose-tree -Zw" \
 Previous "p" previous-window \
 Next "n" next-window \
 New "c" "neww -c #{pane_current_path}" \
+"List Windows" "l" "run-shell \"~/dotfiles/scripts/tmux-sesh.sh windows\"" \
 "" \
-"+Layout" "l" "show-wk-menu #{@wk_menu_layout}" \
-Rotate "o" "rotatew ; show-wk-menu #{@wk_menu_windows}" \
-"Rotate reverse" "O" "rotatew -D ; show-wk-menu #{@wk_menu_windows}" \
+"+Layout" "r" "show-wk-menu #{@wk_menu_layout}" \
 "" \
 Rename "R" "command-prompt -I \"#W\" \"renamew -- \\"%%\\"\"" \
 Kill "x" killw'
@@ -151,7 +153,7 @@ Refresh "r" "source-file ~/dotfiles/.tmux.conf \; display \"Reloaded!\"" \
 "Window 7" "7" "select-window -t :7" \
 "Window 8" "8" "select-window -t :8" \
 "Window 9" "9" "select-window -t :9" \
-"List Windows" "l" "run-shell \"~/dotfiles/scripts/tmux-switch-or-create-pane.sh\"" \
+"List Windows" "l" "run-shell \"~/dotfiles/scripts/tmux-sesh.sh windows\"" \
 "" \
 "+Windows" "w" "show-wk-menu #{@wk_menu_windows}" \
 "+Panes" "p" "show-wk-menu #{@wk_menu_panes}" \

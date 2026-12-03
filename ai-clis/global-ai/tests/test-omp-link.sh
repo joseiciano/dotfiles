@@ -7,8 +7,11 @@
 # replaced or removed.
 #
 # Proves:
-#   1. output/omp/agents and output/omp/APPEND_SYSTEM.md are symlinked into
-#      ~/.omp/agent, replacing links into the old oh-my-pi/output root.
+#   1. output/omp/agents is symlinked into ~/.omp/agent, replacing a link into
+#      the old oh-my-pi/output root. Our old APPEND_SYSTEM.md link is removed.
+#   1b. output/claude/CLAUDE.md is symlinked to ~/.omp/agent/AGENTS.md, so
+#       oh-my-pi reads the global rules from the Claude build. A foreign
+#       AGENTS.md link is replaced.
 #   2. Our old skill copies in ~/.omp/agent/skills are removed: symlinks into
 #      oh-my-pi/output/skills or output/omp, and real dirs named after a skill
 #      in setup/skills-setup/skills or old-skills. Anything else (a foreign
@@ -50,7 +53,6 @@ mkdir -p "$OUT/agents" "$OUT/workflows"
 cp "$ROOT/Makefile" "$GAI/Makefile"
 cp -R "$ROOT/make" "$GAI/make"
 printf 'agent\n' > "$OUT/agents/scout.md"
-printf 'prompt\n' > "$OUT/APPEND_SYSTEM.md"
 printf 'workflow\n' > "$OUT/workflows/flow.js"
 
 # --- fixture: old oh-my-pi build output, still on disk ---
@@ -75,6 +77,7 @@ mkdir -p "$AGENT/skills/ours-current" "$AGENT/skills/ours-retired" "$AGENT/skill
 printf 'keep\n' > "$AGENT/skills/workmux/SKILL.md"
 ln -s "$ELSEWHERE" "$AGENT/skills/foreign-link"
 ln -s "$LEGACY/command" "$AGENT/commands"
+ln -s "$ELSEWHERE" "$AGENT/AGENTS.md"
 
 CMDS="$HOME_DIR/.claude/commands"
 ln -s "$LEGACY/command/omp-cmd.md" "$CMDS/omp-cmd.md"
@@ -135,11 +138,17 @@ run_link() {
 # --- run ---
 check "make link-omp succeeds" run_link
 
-# 1. agents and APPEND_SYSTEM.md
+# 1. agents and the old APPEND_SYSTEM.md link
 check_link "~/.omp/agent/agents: oh-my-pi/output link replaced by output/omp" \
   "$AGENT/agents" "$OUT/agents"
-check_link "~/.omp/agent/APPEND_SYSTEM.md: oh-my-pi/output link replaced by output/omp" \
-  "$AGENT/APPEND_SYSTEM.md" "$OUT/APPEND_SYSTEM.md"
+check "old ~/.omp/agent/APPEND_SYSTEM.md link removed" absent "$AGENT/APPEND_SYSTEM.md"
+
+# 1b. AGENTS.md -> output/claude/CLAUDE.md
+CLAUDE_OUT="$GAI/output/claude"
+mkdir -p "$CLAUDE_OUT"
+printf 'rules\n' > "$CLAUDE_OUT/CLAUDE.md"
+check_link "AGENTS.md: foreign link replaced by claude CLAUDE.md" \
+  "$AGENT/AGENTS.md" "$CLAUDE_OUT/CLAUDE.md"
 
 # 2. skills cleanup
 check "old skill link into oh-my-pi/output/skills removed" absent "$AGENT/skills/linked-ours"
@@ -203,6 +212,19 @@ else
 fi
 check "colliding workflow file preserved" \
   [ ! -L "$SAVED/flow.js" -a "$(cat "$SAVED/flow.js")" = real ]
+
+check_link "AGENTS.md link stable after 2nd run" \
+  "$AGENT/AGENTS.md" "$CLAUDE_OUT/CLAUDE.md"
+
+# 7c. real file colliding with AGENTS.md: link fails, file survives
+rm -f "$AGENT/AGENTS.md"
+printf 'real\n' > "$AGENT/AGENTS.md"
+if run_link >/dev/null 2>&1; then
+  echo 'FAIL: link-omp replaced a real ~/.omp/agent/AGENTS.md file' >&2
+  fail=$((fail + 1))
+fi
+check "colliding AGENTS.md file preserved" \
+  [ ! -L "$AGENT/AGENTS.md" -a "$(cat "$AGENT/AGENTS.md")" = real ]
 
 if (( fail != 0 )); then
   echo 'omp-link-test FAILED' >&2

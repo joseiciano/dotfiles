@@ -1,0 +1,22 @@
+[2026-11-17T20:54:19.658Z] [supervisor] ─── daemon start ─── version=2.1.322 pid=19435 origin=transient
+[2026-11-17T20:54:19.670Z] [supervisor] auth: scheduling proactive refresh in 5014s
+[2026-11-17T20:54:19.671Z] [supervisor] auth: scheduling proactive refresh in 5014s
+[2026-11-17T20:54:19.678Z] [supervisor] workers=0
+[2026-11-17T20:54:19.681Z] [bg] bg: control socket bound at /tmp/cc-daemon-501/47ee1f40/control.sock
+[2026-11-17T20:54:19.778Z] [bg] bg spare spawned host pid=19440
+[2026-11-17T20:54:19.891Z] [bg] bg claimed-spare e74ad4ce (slash)
+[2026-11-17T20:54:19.893Z] [bg] bg spawned 2b5c4076 (spare)
+[2026-11-17T20:54:19.896Z] [bg] bg spare spawned host pid=19447
+[2026-11-17T20:56:21.622Z] [bg] bg claimed-spare b55b0a16 (spare)
+[2026-11-17T20:56:21.630Z] [bg] bg spare spawned host pid=20958
+[2026-11-17T21:57:19.796Z] [bg] bg retire b55b0a16: stale-spare, idle 61m
+[2026-11-17T21:57:19.808Z] [bg] bg retire 2b5c4076: idle-prompt, idle 61m
+[2026-11-17T21:57:19.981Z] [bg] bg settled b55b0a16 (done)
+[2026-11-17T21:57:19.992Z] [bg] bg settled 2b5c4076 (done)
+[2026-11-17T22:17:53.364Z] [supervisor] auth: proactive refresh starting
+[2026-11-17T22:17:53.411Z] [supervisor] auth: scheduling proactive refresh in 28501s
+[2026-11-17T22:17:53.411Z] [supervisor] auth: token still valid (cross-process refresh or not yet due)
+[2026-11-18T00:13:19.969Z] [bg] bg retire e74ad4ce: settled, idle 66m
+[2026-11-18T00:13:20.273Z] [bg] bg settled e74ad4ce (done)
+[2026-11-18T00:13:25.277Z] [supervisor] idle 5s with no clients — exiting
+[2026-11-18T00:13:25.283Z] [supervisor] shutting down (cause=idle_exit, uptime=11946s, leases=0, live_workers=0)

@@ -2,7 +2,7 @@
 name: librarian
 description: "External documentation and library research. Use for official docs lookup, GitHub examples, and understanding library internals."
 claude: 
-  model: claude-haiku-4-5
+  model: claude-haiku-5-5
   tools: "Bash, Grep, Glob, Read, WebFetch, WebSearch"
 opencode: 
   model: inherit

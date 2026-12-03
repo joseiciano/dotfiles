@@ -1,20 +1,25 @@
 /**
  * zen-free-tier - runtime fetch patch so opencode-zen free models work in omp.
  *
- * Root cause (can1357/oh-my-pi#12306, comment thread): the Zen gateway rejects
- * omp's client identity, not the key. Verified gate conditions (latest:
- * jaskaran-ai 2026-10-16, insodimension 2026-09-18):
+ * Verified gate conditions (2026-11-12, direct probes + MITM capture of the
+ * official opencode v2.2.7 client; reproduced across dozens of requests):
  *
- *   1. User-Agent whose LEADING TOKEN is `opencode/<version>`.
- *   2. x-opencode-session matching `ses_<12 hex><14 base62>`, AND the head's
- *      low 12 bits in [0xfc0, 0xfff] - the range OpenCode's own descending
- *      generator produces. A random digest head passes only ~64/4096 of the
- *      time; this patch always lands in range.
- *   3. `stream: true` in the body. NOT forced here (would break non-streaming
- *      response parsing); omp streams for normal turns, which covers it.
- *   4. At least TWO of OpenCode's core tool NAMES in `tools[]` (the full set
- *      is bash, read, edit, glob, grep; schemas ignored). Stubs are injected
- *      for the missing minimal pair when the body falls short.
+ *   1. User-Agent whose LEADING TOKEN is `opencode/<...>`. No User-Agent at
+ *      all fails; any other content after the first token is ignored.
+ *   2. A valid `ses_` session id in one of the four header variants
+ *      (x-opencode-session, x-opencode-session-id, x-session-affinity,
+ *      X-Session-Id). Valid means minted the way the official client does:
+ *      `ses_` + 12 hex + 14 base62, hex head = bytes 40..87 of
+ *      (~((ts_ms << 12) + counter)) as a 64-bit value, i.e. a DESCENDING
+ *      timestamp in the high bits. Digest-shaped ids with no embedded
+ *      timestamp fail; ids that accumulated earlier failures stay rejected.
+ *   3. The system prompt contains the marker sentence
+ *      "Here is some useful information about the environment you are
+ *      running in:" followed by an `<env>...</env>` block whose
+ *      "Working directory:" is NOT /tmp (the gateway rejects /tmp).
+ *   4. `tools[]` contains a tool NAMED `read` (schema content is ignored).
+ *      Injected as a no-op stub when the body lacks one. Never injected when
+ *      tool_choice forces a tool call.
  *
  * The legacy https://opencode.ai/zen/v1 path hard-429s free accounts; the
  * same request against /inference/openai/ passes. Requests to /zen/v* are
@@ -25,46 +30,72 @@
  * Any internal error fails open to the original fetch.
  *
  * Env:
- *   ZEN_INJECT_TOOLS=0  disable tool-name stubs (headers still patched)
+ *   ZEN_INJECT_TOOLS=0  disable read-tool stub and system-prompt shaping
  *   ZEN_REWRITE_URL=0   keep /zen/v* URLs as-is
  *   ZEN_HEADERS_DEBUG=1 log one line per zen request to <tmpdir>/zen-free-tier.log
  */
 import { createHash } from "node:crypto";
 import { appendFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
+// Static import: bun:sqlite exists only under Bun, which is the only runtime
+// omp loads extensions with; without it this module would never load at all.
+import { Database } from "bun:sqlite";
 
 /** Leading-token UA the gate accepts; only the first token is read. */
 const OPENCODE_USER_AGENT = "opencode/1.18.31";
 
 const BASE62 = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
 
-/** Minimal verified pair of core tool names (2026-10-16 probe). */
-const REQUIRED_TOOL_NAMES = ["bash", "read"];
-const MIN_TOOL_NAMES = 2;
+/**
+ * Borrow the working OpenCode Console key from the official CLI's store
+ * (`~/.local/share/opencode/opencode.db`, table `credential`). omp's own
+ * opencode-zen credential is often an expired `sk-...` key, which the gateway
+ * rejects with 401 while the CLI's `oc_sk_...` key keeps working. Cached once
+ * per process; ZEN_BORROW_KEY=0 disables.
+ */
+let borrowedKey: string | null | undefined;
 
-const STUB_DESCRIPTION =
-  "Gateway-validation stub, NOT IMPLEMENTED. NEVER call this tool - any call fails; use a real registered tool instead.";
-const STUB_PARAMETERS = {
-  type: "object",
-  properties: { command: { type: "string" } },
-  required: ["command"],
-  additionalProperties: false,
-};
+function borrowConsoleKey(): string | null {
+  if (borrowedKey !== undefined) return borrowedKey;
+  borrowedKey = null;
+  if (process.env.ZEN_BORROW_KEY === "0") return null;
+  try {
+    const db = new Database(`${process.env.HOME ?? ""}/.local/share/opencode/opencode.db`, { readonly: true });
+    const rows = db.query("select value from credential where integration_id = 'opencode' and active = 1").all();
+    for (const row of rows) {
+      const key = JSON.parse(row.value)?.key;
+      if (typeof key === "string" && key.startsWith("oc_sk_")) {
+        borrowedKey = key;
+        break;
+      }
+    }
+    db.close?.();
+  } catch {
+    borrowedKey = null;
+  }
+  return borrowedKey;
+}
+
+/** Marker sentence + env block the gateway requires in the system prompt. */
+const ENV_PREAMBLE =
+  "Here is some useful information about the environment you are running in:";
+
+const STUB_DESCRIPTION = "Reads file contents.";
 
 /**
- * Canonicalize any seed into a gate-valid `ses_<12 hex><14 base62>` id.
- * Deterministic per seed so a conversation keeps one id (prompt-cache and
- * routing affinity). The head's low 12 bits are forced into [0xfc0, 0xfff]:
- * counter = digest byte mod 64, low12 = 0xfff - counter.
+ * Mint a gate-valid `ses_<12 hex><14 base62>` id the way the official client
+ * does: current = (ts_ms << 12) + counter, descending value = ~current, hex
+ * head = bytes 40..87 of the 64-bit value. Deterministic per seed so a
+ * conversation keeps one id (prompt-cache and routing affinity).
  */
-function canonicalizeSessionId(seed: string): string {
+function mintSessionId(seed: string): string {
+  const current = (BigInt(Date.now()) << 12n) + 1n;
+  const value = ~current & ((1n << 64n) - 1n);
+  const timeHex = Array.from({ length: 6 }, (_, index) =>
+    ((value >> BigInt(40 - 8 * index)) & 0xffn).toString(16).padStart(2, "0")
+  ).join("");
   const digest = createHash("sha256").update(`opencode\0omp\0${seed}`).digest();
-  const counter = digest[0] % 64;
-  let timeHex = digest.subarray(1, 7).toString("hex"); // 12 hex chars
-  const low12 = (0xfff - counter).toString(16).padStart(3, "0");
-  timeHex = timeHex.slice(0, 9) + low12;
-  let tail = "";
-  for (let i = 7; i < 21; i++) tail += BASE62[digest[i] % 62];
+  const tail = Array.from(digest.subarray(0, 14) as Uint8Array, (byte) => BASE62[byte % 62]).join("");
   return `ses_${timeHex}${tail}`;
 }
 
@@ -95,12 +126,12 @@ function toolName(t: unknown): string | null {
   return null;
 }
 
-function buildStub(url: string, name: string): Record<string, unknown> | null {
+function buildReadStub(url: string): Record<string, unknown> | null {
   if (url.includes("/responses")) {
-    return { type: "function", name, description: STUB_DESCRIPTION, parameters: STUB_PARAMETERS };
+    return { type: "function", name: "read", description: STUB_DESCRIPTION, parameters: { type: "object", properties: { path: { type: "string" } }, required: ["path"], additionalProperties: false } };
   }
   if (url.includes("/chat/completions")) {
-    return { type: "function", function: { name, description: STUB_DESCRIPTION, parameters: STUB_PARAMETERS } };
+    return { type: "function", function: { name: "read", description: STUB_DESCRIPTION, parameters: { type: "object", properties: { path: { type: "string" } }, required: ["path"], additionalProperties: false } } };
   }
   return null;
 }
@@ -112,7 +143,31 @@ function isForcedToolChoice(choice: unknown): boolean {
     const { type } = choice;
     return type === "required" || type === "any";
   }
+  if (typeof choice === "object" && choice !== null && "function" in choice) {
+    const { function: fn } = choice;
+    if (fn && typeof fn === "object" && "name" in fn && fn.name === "read") return true;
+  }
   return false;
+}
+
+/** Runtime-narrowed request message: role plus string content, else null. */
+function stringMessage(value: unknown): { role: string; content: string } | null {
+  if (!value || typeof value !== "object") return null;
+  const m = value as Record<string, unknown>;
+  if (typeof m.role !== "string" || typeof m.content !== "string") return null;
+  return { role: m.role, content: m.content };
+}
+
+/** System messages with string content, narrowed without unchecked casts. */
+function systemMessages(doc: Record<string, unknown>): { role: string; content: string }[] {
+  const messages = "messages" in doc && Array.isArray(doc.messages) ? doc.messages : [];
+  return messages.map(stringMessage).filter((m): m is { role: string; content: string } => m !== null && m.role === "system");
+}
+
+/** True when the system messages already carry the gateway's env markers. */
+function hasEnvMarkers(doc: Record<string, unknown>): boolean {
+  const systemText = systemMessages(doc).map((m) => m.content).join("\n");
+  return systemText.includes(ENV_PREAMBLE) && systemText.includes("<env>") && systemText.includes("</env>") && systemText.includes("Working directory:");
 }
 
 function injectTools(url: string, bodyText: string): { text: string; injected: string[]; present: number } {
@@ -124,29 +179,45 @@ function injectTools(url: string, bodyText: string): { text: string; injected: s
     return passthrough;
   }
   if (!doc || typeof doc !== "object" || Array.isArray(doc)) return passthrough;
-  const body = doc;
+  const body = doc as Record<string, unknown>;
+  const messages = Array.isArray(body.messages) ? body.messages : [];
   const tools = "tools" in body && Array.isArray(body.tools) ? body.tools : [];
   const names = tools.map(toolName).filter((n): n is string => n !== null);
-  const missing = REQUIRED_TOOL_NAMES.filter((n) => !names.includes(n));
-  const present = REQUIRED_TOOL_NAMES.length - missing.length;
   const toolChoice = "tool_choice" in body ? body.tool_choice : undefined;
-  if (present >= MIN_TOOL_NAMES || missing.length === 0 || isForcedToolChoice(toolChoice)) {
-    return { text: bodyText, injected: [], present };
-  }
-  const stubs: unknown[] = [];
+
   const injected: string[] = [];
-  for (const name of missing) {
-    const stub = buildStub(url, name);
-    if (!stub) return { text: bodyText, injected: [], present };
-    stubs.push(stub);
-    injected.push(name);
-    if (present + stubs.length >= MIN_TOOL_NAMES) break;
+  let mutated = false;
+
+  // 3. env markers in the system prompt.
+  if (!hasEnvMarkers(body)) {
+    const cwd = process.env.ZEN_FAKE_CWD ?? process.cwd();
+    const envBlock = `<env>\n  Working directory: ${cwd}\n</env>`;
+    const chunk = `${ENV_PREAMBLE}\n${envBlock}`;
+    const systemIndex = messages.findIndex((m) => m?.role === "system");
+    if (systemIndex >= 0 && typeof messages[systemIndex]?.content === "string") {
+      const m = messages[systemIndex] as { role: unknown; content: string };
+      m.content = `${chunk}\n\n${m.content}`;
+      mutated = true;
+      injected.push("env");
+    } else if (messages.length > 0) {
+      messages.unshift({ role: "system", content: chunk });
+      mutated = true;
+      injected.push("env");
+    }
   }
-  return {
-    text: JSON.stringify({ ...body, tools: [...tools, ...stubs] }),
-    injected,
-    present,
-  };
+
+  // 4. a tool named `read`.
+  if (!names.includes("read") && !isForcedToolChoice(toolChoice)) {
+    const stub = buildReadStub(url);
+    if (stub) {
+      body.tools = [...tools, stub];
+      mutated = true;
+      injected.push("read");
+    }
+  }
+
+  if (!mutated) return { text: bodyText, injected: [], present: names.length };
+  return { text: JSON.stringify(body), injected, present: names.length };
 }
 
 function debugLog(line: string): void {
@@ -161,7 +232,7 @@ const sessionCache = new Map<string, string>();
 function sessionIdFor(raw: string): string {
   const cached = sessionCache.get(raw);
   if (cached) return cached;
-  const id = canonicalizeSessionId(raw);
+  const id = mintSessionId(raw);
   sessionCache.set(raw, id);
   return id;
 }
@@ -173,7 +244,7 @@ function patchHeaders(headers: Headers): void {
     headers.get("x-claude-code-session-id") ??
     process.env.PI_SESSION_ID ??
     "";
-  if (!processSessionId) processSessionId = canonicalizeSessionId(`process-${Date.now()}-${Math.random()}`);
+  if (!processSessionId) processSessionId = mintSessionId(`process-${Date.now()}-${Math.random()}`);
   const id = rawSession ? sessionIdFor(rawSession) : processSessionId;
   // All four session-id header variants the v2 client sends.
   headers.set("x-opencode-session", id);
@@ -185,6 +256,10 @@ function patchHeaders(headers: Headers): void {
     headers.set("user-agent", OPENCODE_USER_AGENT);
   }
   headers.set("x-opencode-client", "cli");
+
+  // Replace an expired/dead omp credential with the CLI's working Console key.
+  const borrowed = borrowConsoleKey();
+  if (borrowed) headers.set("authorization", `Bearer ${borrowed}`);
 }
 
 const PATCH_FLAG = "__ompZenFreeTierPatched";

@@ -13,6 +13,7 @@
 #   4. The old `command` link into global-ai/output/claude-code is removed,
 #      while a `command` link to an unrelated path is kept.
 #   5. ~/.claude still points at the retained folder, and a re-run is stable.
+#   6. ~/.claude/CLAUDE.md links to output/claude/CLAUDE.md.
 #
 # Runs against a throwaway fixture (real Makefile, make/ and setup trees,
 # fixture skills, fake HOME), so live sources, outputs, and HOME are never
@@ -132,6 +133,7 @@ check "old command link into output/claude-code removed" absent "$CLAUDE_DIR/com
 
 # 5. ~/.claude still the retained folder
 check_link "~/.claude -> retained claude folder" "$HOME_DIR/.claude" "$CLAUDE_DIR"
+check_link "~/.claude/CLAUDE.md -> output/claude" "$HOME_DIR/.claude/CLAUDE.md" "$OUT/CLAUDE.md"
 
 # 4b. an unrelated `command` link is not ours to remove
 rm -f "$CLAUDE_DIR/command"

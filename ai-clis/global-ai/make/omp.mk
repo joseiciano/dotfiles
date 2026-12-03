@@ -1,5 +1,5 @@
-# oh-my-pi: agents, APPEND_SYSTEM.md, extensions and workflows in output/omp. Skills and
-# commands come from the Claude build in ~/.claude; `link-omp` turns on
+# oh-my-pi: agents, extensions and workflows in output/omp. Skills, commands and
+# the system rules (CLAUDE.md) come from the Claude build in ~/.claude; `link-omp` turns on
 # oh-my-pi's settings for reading them from there.
 OMP_OUT := $(OUTPUT_DIR)/omp
 # Earlier build location whose links and copies are pruned.
@@ -11,7 +11,6 @@ build-omp:
 	rm -rf $(OMP_OUT)
 	mkdir -p $(OMP_OUT)/workflows
 	$(RENDER) omp --out $(OMP_OUT)/agents
-	$(RENDER) prompt $(APPEND_SYSTEM) $(OMP_OUT)/APPEND_SYSTEM.md
 	cp -R $(SETUP_DIR)/omp-specific/extensions $(OMP_OUT)/extensions
 	if [ -d $(WORKFLOWS_SETUP) ]; then find $(WORKFLOWS_SETUP) -mindepth 2 -maxdepth 2 -type f -exec cp {} $(OMP_OUT)/workflows/ \;; fi
 
@@ -23,10 +22,11 @@ link-omp:
 	mkdir -p $(HOME)/.omp/agent $(HOME)/.pi/workflows/saved
 	rm -rf $(HOME)/.omp/agent/agents
 	ln -s $(OMP_OUT)/agents $(HOME)/.omp/agent/agents
-	@if [ -e "$(HOME)/.omp/agent/APPEND_SYSTEM.md" ] && [ ! -L "$(HOME)/.omp/agent/APPEND_SYSTEM.md" ]; then \
-		echo "ERROR: refusing to replace existing file: $(HOME)/.omp/agent/APPEND_SYSTEM.md" >&2; exit 1; \
+	if [ -e "$(HOME)/.omp/agent/AGENTS.md" ] && [ ! -L "$(HOME)/.omp/agent/AGENTS.md" ]; then \
+		echo "ERROR: refusing to replace existing file: $(HOME)/.omp/agent/AGENTS.md" >&2; \
+		exit 1; \
 	fi; \
-	ln -sfn $(OMP_OUT)/APPEND_SYSTEM.md $(HOME)/.omp/agent/APPEND_SYSTEM.md
+	ln -sfn $(CLAUDE_OUT)/CLAUDE.md $(HOME)/.omp/agent/AGENTS.md
 	@set -e; \
 	managed() { \
 		case "$$1" in "$(OMP_OUT)"/*|"$(OMP_LEGACY_ROOT)"/*) return 0 ;; esac; \
@@ -44,6 +44,10 @@ link-omp:
 		[ -L "$$dest" ] || continue; \
 		if managed "$$(readlink "$$dest")"; then rm -f "$$dest"; fi; \
 	done; \
+	old_prompt="$(HOME)/.omp/agent/APPEND_SYSTEM.md"; \
+	if [ -L "$$old_prompt" ] && managed "$$(readlink "$$old_prompt")"; then \
+		rm -f "$$old_prompt"; \
+	fi; \
 	old_command_dir="$(HOME)/.omp/agent/commands"; \
 	if [ -L "$$old_command_dir" ] && managed "$$(readlink "$$old_command_dir")/"; then \
 		rm -f "$$old_command_dir"; \
@@ -94,4 +98,4 @@ link-omp:
 		[ -L "$$dest" ] && rm -f "$$dest"; \
 		ln -s "$$src" "$$dest"; \
 	done; \
-	echo "link complete: agents, APPEND_SYSTEM.md and extensions symlinked into ~/.omp/agent, skills and commands read from ~/.claude, workflows linked into ~/.pi/workflows/saved"
+	echo "link complete: agents, AGENTS.md and extensions symlinked into ~/.omp/agent, skills, commands and CLAUDE.md read from ~/.claude, workflows linked into ~/.pi/workflows/saved"

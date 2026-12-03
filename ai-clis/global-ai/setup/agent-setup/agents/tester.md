@@ -2,7 +2,7 @@
 name: tester
 description: "Authoritative test writer. ALWAYS delegate test authoring to this agent — NEVER write tests yourself. Writes high-signal tests defending real contracts (behavior, invariants, edge cases) and refuses worthless tests that assert plumbing or restate the code."
 claude: 
-  model: claude-opus-5-5
+  model: claude-sonnet-5-5
   tools: "Edit, Write, Read, Grep, Glob, Bash, Skill"
   skills: 
     - test-driven-development

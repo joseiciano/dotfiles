@@ -1,7 +1,7 @@
 ---
 name: task
 description: General-purpose subagent with full capabilities for delegated multi-step tasks
-model: claude-opus-5-5
+model: claude-sonnet-5-5
 ---
 
 

@@ -89,7 +89,6 @@ omp() {
     command omp "$@"
   fi
 }
-alias claude='claude --append-system-prompt-file "$HOME/dotfiles/ai-clis/global-ai/output/claude/APPEND_SYSTEM.md"'
 
 # Editor
 export EDITOR="nvim"
@@ -166,3 +165,5 @@ export PATH="/opt/homebrew/opt/libpq/bin:$PATH"
 # proto
 export PROTO_HOME="$HOME/.proto";
 export PATH="$PROTO_HOME/shims:$PROTO_HOME/bin:$PATH";
+# opencode
+export PATH=/Users/joseiciano/.opencode/bin:$PATH

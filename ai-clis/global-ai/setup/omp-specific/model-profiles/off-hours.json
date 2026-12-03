@@ -15,66 +15,49 @@
     "fallbackChains": {
       "default": [
         "opencode-go/deepseek-v4.1-flash",
-        "cloudflare-ai-gateway/workers-ai/@cf/zai-org/glm-5.3-flash",
-        "cloudflare-ai-gateway/workers-ai/@cf/moonshotai/kimi-k2.7-code",
         "cloudflare-ai-gateway/workers-ai/@cf/deepseek-ai/deepseek-v4-pro-0813"
       ],
       "plan": [
         "opencode-go/deepseek-v4.1-flash",
-        "cloudflare-ai-gateway/workers-ai/@cf/zai-org/glm-5.3-flash",
-        "cloudflare-ai-gateway/workers-ai/@cf/moonshotai/kimi-k2.7-code",
         "cloudflare-ai-gateway/workers-ai/@cf/deepseek-ai/deepseek-v4-pro-0813"
       ],
       "task": [
         "opencode-go/deepseek-v4.1-flash",
         "claude-bridge/claude-sonnet-5-5",
-        "cloudflare-ai-gateway/workers-ai/@cf/zai-org/glm-5.3-flash",
-        "cloudflare-ai-gateway/workers-ai/@cf/deepseek-ai/deepseek-v4.1-flash-1017",
-        "cloudflare-ai-gateway/workers-ai/@cf/moonshotai/kimi-k2.7-code"
+        "cloudflare-ai-gateway/workers-ai/@cf/deepseek-ai/deepseek-v4.1-flash-1017"
       ],
       "slow": [
         "opencode-go/deepseek-v4.1-flash",
-        "cloudflare-ai-gateway/workers-ai/@cf/zai-org/glm-5.3-flash",
-        "cloudflare-ai-gateway/workers-ai/@cf/deepseek-ai/deepseek-v4.1-flash-1017",
-        "cloudflare-ai-gateway/workers-ai/@cf/moonshotai/kimi-k2.7-code"
+        "cloudflare-ai-gateway/workers-ai/@cf/deepseek-ai/deepseek-v4.1-flash-1017"
       ],
       "smol": [
         "opencode-go/deepseek-v4.1-flash",
         "claude-bridge/claude-haiku-5-5",
-        "cloudflare-ai-gateway/workers-ai/@cf/deepseek-ai/deepseek-v4.1-flash-1017",
-        "cloudflare-ai-gateway/workers-ai/@cf/deepseek-ai/deepseek-v4-flash-0731",
-        "cloudflare-ai-gateway/workers-ai/@cf/moonshotai/kimi-k2.6"
+        "cloudflare-ai-gateway/workers-ai/@cf/deepseek-ai/deepseek-v4.1-flash-1017"
       ],
       "tiny": [
         "opencode-go/deepseek-v4.1-flash",
         "claude-bridge/claude-haiku-5-5",
-        "cloudflare-ai-gateway/workers-ai/@cf/deepseek-ai/deepseek-v4.1-flash-1017",
-        "cloudflare-ai-gateway/workers-ai/@cf/deepseek-ai/deepseek-v4-flash-0731",
-        "cloudflare-ai-gateway/workers-ai/@cf/moonshotai/kimi-k2.6"
+        "cloudflare-ai-gateway/workers-ai/@cf/deepseek-ai/deepseek-v4.1-flash-1017"
       ],
       "designer": [
         "opencode-go/deepseek-v4.1-flash",
         "claude-bridge/claude-sonnet-5-5",
-        "cloudflare-ai-gateway/workers-ai/@cf/moonshotai/kimi-k2.7-code",
-        "cloudflare-ai-gateway/workers-ai/@cf/qwen/qwen3.8-27b"
+        "cloudflare-ai-gateway/workers-ai/@cf/moonshotai/kimi-k2.7-code"
       ],
       "vision": [
         "opencode-go/deepseek-v4.1-flash",
         "claude-bridge/claude-sonnet-5-5",
-        "cloudflare-ai-gateway/workers-ai/@cf/moonshotai/kimi-k2.6",
-        "cloudflare-ai-gateway/workers-ai/@cf/qwen/qwen3.8-27b"
+        "cloudflare-ai-gateway/workers-ai/@cf/moonshotai/kimi-k2.6"
       ],
       "advisor": [
         "opencode-go/deepseek-v4.1-flash",
-        "cloudflare-ai-gateway/workers-ai/@cf/zai-org/glm-5.3-flash",
         "cloudflare-ai-gateway/workers-ai/@cf/moonshotai/kimi-k2.7-code"
       ],
       "commit": [
         "opencode-go/deepseek-v4.1-flash",
         "claude-bridge/claude-haiku-5-5",
-        "cloudflare-ai-gateway/workers-ai/@cf/deepseek-ai/deepseek-v4.1-flash-1017",
-        "cloudflare-ai-gateway/workers-ai/@cf/moonshotai/kimi-k2.6",
-        "cloudflare-ai-gateway/workers-ai/@cf/qwen/qwen3.8-27b"
+        "cloudflare-ai-gateway/workers-ai/@cf/deepseek-ai/deepseek-v4.1-flash-1017"
       ]
     }
   }
